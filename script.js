@@ -45,11 +45,11 @@ window.addEventListener('load', () => {
         calendarGrid.innerHTML = '';
 
         let holidayMap = new Map();
-        if (typeof holiday_jp !== 'undefined') {
-            const holidays = holiday_jp.between(new Date(year, 0, 1), new Date(year, 11, 31));
+        if (typeof holiday_jp_dayjs !== 'undefined') {
+            const holidays = holiday_jp_dayjs.between(new Date(year, 0, 1), new Date(year, 11, 31));
             holidayMap = new Map(holidays.map(h => [new Date(h.date).toDateString(), h.name]));
         } else {
-            console.error("祝日ライブラリ(holiday_jp)の読み込みに失敗しました。ネットワーク接続を確認するか、広告ブロッカーなどの拡張機能を無効にしてから再読み込みしてください。");
+            console.error("祝日ライブラリ(holiday-jp-dayjs)の読み込みに失敗しました。ネットワーク接続を確認するか、広告ブロッカーなどの拡張機能を無効にしてから再読み込みしてください。");
         }
 
         const startMonth = monthToShow === 'all' ? 0 : parseInt(monthToShow);
