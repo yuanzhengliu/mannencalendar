@@ -1,0 +1,154 @@
+body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', Meiryo, sans-serif;
+    margin: 10px;
+    background: linear-gradient(to bottom, #f0f4f8, #d9e2ec);
+    color: #333;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #1a4a8d;
+}
+
+.tab-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    padding: 10px 20px;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    margin: 0 5px;
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.tab-button.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.calendar-header select, .calendar-header button {
+    font-size: 1em;
+    padding: 5px 10px;
+}
+
+#calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+.month-container {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #fff;
+    min-width: 320px;
+}
+
+.month-header {
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #1a4a8d;
+}
+.month-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.day-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.day-header, .day {
+    text-align: center;
+    padding: 2px;
+    font-size: 0.8em;
+}
+
+.day-header {
+    font-weight: bold;
+}
+
+.day {
+    border: 1px solid #eee;
+    height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.day-number {
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+.holiday-name {
+    font-size: 0.7em;
+    color: #d90000;
+}
+
+.rokuyou {
+    font-size: 0.7em;
+    color: #888;
+}
+
+.day.saturday .day-number, .day-header.saturday {
+    color: #007bff;
+}
+
+.day.sunday .day-number, .day-header.sunday {
+    color: #d90000;
+}
+
+
+#era-table-container {
+    margin: 0 auto;
+    width: 80%;
+    max-width: 600px;
+}
+
+#era-table-container table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#era-table-container th, #era-table-container td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+
+#era-table-container th {
+    background-color: #f2f2f2;
+}
+
+#era-table-container tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
